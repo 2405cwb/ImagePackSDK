@@ -1,0 +1,83 @@
+# Visual Studio user/build cache
+.vs/
+**/obj/
+**/*.vcxproj.user
+
+# Qt/qmake generated MSVC project/cache
+QtTester/ImagePackQtTester.vcxproj
+QtTester/ImagePackQtTester.vcxproj.filters
+QtTester/ImagePackQtTester.vcxproj.user
+QtTester/ImagePackQtTester.qtvscr
+QtTester/ImagePackQtTester.slnx
+QtTester/.qmake.stash
+QtTester/bin/
+
+# Common build outputs
+**/Debug/
+**/Release/
+**/x64/Debug/
+**/x64/Release/
+
+# Keep SDK placeholder folders/files that are intentionally tracked
+!SDK/lib/x64/Debug/.gitkeep
+!SDK/lib/x64/Release/.gitkeep
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# =========================
+# C++ / MSVC build output
+# =========================
+Debug/
+debug/
+Release/
+release/
+x64/
+x86/
+Win32/
+
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.lastbuildstate
+
+# =========================
+# Qt
+# =========================
+*.pro.user
+*.pro.user.*
+Makefile
+Makefile.Debug
+Makefile.Release
+moc_*
+qrc_*
+ui_*
+
+# Qt Creator / build
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# =========================
+# Temporary / logs
+# =========================
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
