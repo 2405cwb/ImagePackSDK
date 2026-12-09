@@ -520,7 +520,7 @@ SDK/docs/
 SDK/README.md
 ```
 
-Ubuntu 发布 `SDK/lib/linux-x64/ubuntu-<版本>/Release/libImagePack.so*`，接入和部署见 [SDK 发布说明](SDK/README.md)。
+Windows 离线交付 Ubuntu SDK 时，将 Linux `.tar.gz` 随源码 ZIP 一起发送，不直接压缩散装 `.so` 符号链接。文件位置和解压方式见 [SDK 离线交付说明](SDK/README.md#从-windows-离线交付)。
 
 调用方不需要：
 
