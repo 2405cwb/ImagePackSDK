@@ -235,18 +235,8 @@ ImagePack_Close
 ImagePack_Destroy
 ```
 
-主要接口：
-
-```cpp
-ImagePack_OpenWriter(...)
-ImagePack_Append(...)
-ImagePack_Flush(...)
-ImagePack_Close(...)
-```
-
-`Append` 接收已经编码好的 JPEG 数据，SDK 不负责从原始 RGB/BGR 图像执行 JPEG 编码。
-
-Writer 会在写入过程中维护索引记录和数据分卷。
+用 `ImagePack_Append` 传入已编码的 JPEG 字节和长度；SDK 不负责 RGB/BGR 编码。
+[完整 C++ 写入示例](SDK/README.md#c-读写示例把一张-jpeg-写入-pack-再读回)演示从真实 `.jpg` 读取数据、提交索引并关闭 Pack。
 
 ---
 
@@ -272,23 +262,8 @@ ImagePack_Close
 ImagePack_Destroy
 ```
 
-JPEG 使用两阶段读取：
-
-```cpp
-IMAGEPACK_U32 jpegSize = 0;
-ImagePack_GetJpegSize(handle, index, &jpegSize);
-
-// 调用方按 jpegSize 分配 buffer
-
-ImagePack_ReadJpeg(
-    handle,
-    index,
-    buffer,
-    jpegSize,
-    &actualSize);
-```
-
-这样 DLL 不需要跨模块分配或释放调用方内存。
+JPEG 使用两阶段读取：先调用 `ImagePack_GetJpegSize` 查询长度，再分配缓冲区并调用 `ImagePack_ReadJpeg`。
+[完整 C++ 读取示例](SDK/README.md#c-读写示例把一张-jpeg-写入-pack-再读回)演示如何打开索引并把第一张图保存到文件。
 
 ---
 
