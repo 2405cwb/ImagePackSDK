@@ -1,8 +1,12 @@
-﻿#define IMAGEPACK_DLL_EXPORTS
+﻿#ifndef IMAGEPACK_DLL_EXPORTS
+#define IMAGEPACK_DLL_EXPORTS
+#endif
 #include "ImagePackApi.h"
 #include "../Core/ImagePack.h"
 
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 #include <algorithm>
 #include <string>
 #include <string.h>
@@ -19,10 +23,12 @@ static API_CONTEXT* Ctx(IMAGEPACK_HANDLE handle)
     return reinterpret_cast<API_CONTEXT*>(handle);
 }
 
-// Core 目前使用窄字符串 Windows API。DLL 对外统一 UTF-8，进入 Core 前转换为系统 ACP。
+// Windows 的窄字符串文件 API 仍使用系统代码页，Linux 则直接传递 UTF-8。
 static std::string Utf8ToAnsi(const char* text)
 {
+    // Windows 先转 Unicode，再转为现有 Core 使用的系统代码页。
     if (!text) return std::string();
+#if defined(_WIN32)
     int wideCount = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text, -1, NULL, 0);
     if (wideCount <= 0) return std::string();
     std::vector<wchar_t> wide((size_t)wideCount);
@@ -32,10 +38,15 @@ static std::string Utf8ToAnsi(const char* text)
     std::vector<char> ansi((size_t)ansiCount);
     if (!WideCharToMultiByte(CP_ACP, 0, &wide[0], -1, &ansi[0], ansiCount, NULL, NULL)) return std::string();
     return std::string(&ansi[0]);
+#else
+    return std::string(text);
+#endif
 }
 
 static std::string AnsiToUtf8(const std::string& text)
 {
+    // 只有 Windows 的 Core 内部消息和路径需要转回 UTF-8。
+#if defined(_WIN32)
     if (text.empty()) return std::string();
     int wideCount = MultiByteToWideChar(CP_ACP, 0, text.c_str(), -1, NULL, 0);
     if (wideCount <= 0) return text;
@@ -46,6 +57,9 @@ static std::string AnsiToUtf8(const std::string& text)
     std::vector<char> utf8((size_t)utf8Count);
     if (!WideCharToMultiByte(CP_UTF8, 0, &wide[0], -1, &utf8[0], utf8Count, NULL, NULL)) return text;
     return std::string(&utf8[0]);
+#else
+    return text;
+#endif
 }
 
 static int Fail(API_CONTEXT* ctx, int code, const std::string& messageAnsi)

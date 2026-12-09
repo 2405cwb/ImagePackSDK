@@ -2,7 +2,7 @@
 
 调用方不需要 `Core` 源码。
 
-## x64 Release 发布内容
+## Windows x64 Release
 
 ```text
 include/ImagePackApi.h
@@ -13,6 +13,16 @@ docs/ImagePack_FileFormat_and_SDK_Interface_V3_1.docx
 ```
 
 所有 `const char*` 路径参数按 UTF-8 传入。DLL 边界只使用 C ABI、整数、POD 结构体、调用方 buffer 和 `IMAGEPACK_HANDLE`。
+
+## Ubuntu x86-64 Release
+
+在仓库根目录执行 `sh Build_Linux_Release.sh`。使用同一个 `include/ImagePackApi.h`，将
+`lib/linux-x64/ubuntu-<版本>/Release/` 中的 `libImagePack.so*` 连同符号链接一起交付。
+调用方链接 `-lImagePack`；部署时让动态加载器能够找到 `libImagePack.so.1` 及系统的
+`libturbojpeg.so.0`。不要只复制无版本的链接文件。
+
+类库读取及写入同一版本的 .jph / .jpd 文件；不需要迁移既有 Pack。当前验证环境为 Ubuntu 24.04
+x86-64；较旧的 Ubuntu 应使用对应目标环境重新构建并验证，不直接复用 24.04 的二进制库。
 
 ## 固定宽度整数类型
 

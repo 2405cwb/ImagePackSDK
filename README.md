@@ -1,6 +1,6 @@
 # ImagePack SDK
 
-ImagePack SDK 是一套面向 Windows / C++ 的 JPEG 图像打包、索引、读取、校验与导出组件。
+ImagePack SDK 是一套面向 Windows x64 和 Ubuntu x86-64 的 JPEG 图像打包、索引、读取、校验与导出组件。
 
 当前仓库采用“**核心实现 + DLL 稳定 C ABI + Qt 测试工具 + 命令行回归测试**”的结构。业务调用方只需要依赖 SDK 发布目录，不需要直接包含或编译 `Core` 源码。
 
@@ -22,7 +22,7 @@ ImagePack SDK 是一套面向 Windows / C++ 的 JPEG 图像打包、索引、读
 - 按多种范围批量导出 JPEG。
 - Qt GUI 测试、实时浏览和压力测试。
 - 命令行自动回归测试。
-- VS2015 / v140 x64 Release 构建。
+- Windows：VS2015 / v140 x64 Release；Ubuntu：qmake / GCC x86-64 Release。
 
 ---
 
@@ -75,7 +75,7 @@ QtTester / RegressionTest / 业务程序
 
 ## 3. 开发与运行环境
 
-当前工程主要面向：
+Windows 工具链：
 
 ```text
 Windows x64
@@ -95,6 +95,8 @@ IMAGEPACK_I32
 ```
 
 避免因旧版 CRT / STL 头文件混用导致 `uint64_t`、`cstdint` 等重复声明问题。
+
+Ubuntu 版与 Windows 版共用 SDK 公开头文件。Ubuntu 使用 Qt 5 的 qmake 生成构建规则，库本身不链接 Qt；JPEG 解码依赖 TurboJPEG。QtTester 和原 Windows 命令行回归项目继续使用原工具链。
 
 ---
 
@@ -135,6 +137,16 @@ Release | x64
 ```
 
 进行编译。
+
+### 4.2 编译 Ubuntu 动态库
+
+在目标 Ubuntu x86-64 环境的软件包管理器中安装 `build-essential`、`qt5-qmake` 和 `libturbojpeg0-dev`，然后在仓库根目录执行：
+
+```sh
+sh Build_Linux_Release.sh
+```
+
+库和版本链接生成到 `SDK/lib/linux-x64/ubuntu-<版本>/Release/`。发布时保留 `libImagePack.so*` 的符号链接；已在 Ubuntu 24.04 验证，部署到较旧版本时应在部署目标版本上重建并验证。
 
 ---
 
@@ -383,7 +395,7 @@ IMAGEPACK_API_VERIFY_JPEG_MARKER
 IMAGEPACK_API_VERIFY_JPEG_DECODE
 ```
 
-使用 Windows WIC 真正解码 JPEG，可发现仅靠首尾 Marker 无法发现的 JPEG 内部损坏。
+Windows 使用 WIC、Ubuntu 使用 TurboJPEG 完整解码 JPEG，可发现仅靠首尾 Marker 无法发现的 JPEG 内部损坏。
 
 ---
 
@@ -497,7 +509,7 @@ QtTester/ImagePack_QtTester_使用测试指南.md
 
 ## 16. 对外发布建议
 
-通常给业务调用方提供：
+两端共用 `SDK/include/ImagePackApi.h`，Pack 文件格式一致。Windows 发布内容：
 
 ```text
 SDK/include/ImagePackApi.h
@@ -507,6 +519,8 @@ SDK/examples/ImagePackSdkExample.cpp
 SDK/docs/
 SDK/README.md
 ```
+
+Ubuntu 发布 `SDK/lib/linux-x64/ubuntu-<版本>/Release/libImagePack.so*`，接入和部署见 [SDK 发布说明](SDK/README.md)。
 
 调用方不需要：
 

@@ -4,6 +4,14 @@
 
 ---
 
+## Ubuntu SDK 支持 - 2026-12-09
+
+- 主工程新增 Ubuntu x86-64 构建，Windows 和 Ubuntu 共用 C API 与打包逻辑；Ubuntu 支持读写、刷新、查询、校验和导出，使用 TurboJPEG 完整解码 JPEG。
+- C API 保持 1.1.1，现有 .jph / .jpd 文件不需迁移。关闭后复用 Writer handle 时新包从首卷、零计数开始。Ubuntu 发布时保留动态库版本链接并安装 TurboJPEG 运行库。
+- VS2015 工具集 Release x64 和 Ubuntu 24.04 x86-64 Release 构建通过；覆盖 Windows 与 Ubuntu 双向读写、10,001 帧分卷、Flush/Refresh、Writer 复用、JPEG 解码校验和 Ubuntu 中文路径。旧版 Ubuntu 需在目标环境重建并验证。
+
+---
+
 ## 文档整理 - 2026-09-20
 
 本次仅整理 Markdown 文档，不提升 SDK API 版本。
